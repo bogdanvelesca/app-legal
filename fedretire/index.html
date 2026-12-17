@@ -1,23 +1,264 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FedRetire — Support</title>
-<link rel="stylesheet" href="../style.css">
-<style>:root { --accent:#38CA8F; }</style>
-</head><body><main>
-<nav>
-  <a href="./index.html">Support</a>
-  <a href="./privacy.html">Privacy Policy</a>
-  <a href="./terms.html">Terms of Use</a>
-</nav>
-<h1>FedRetire Support</h1>
-<div class="meta">Independent Offline FERS Pension, SRS & TSP Horizon Planner · Bundle ID: <code>com.bogdanvelesca.fedretire</code></div>
-<div class="callout">Independent Non-Government Disclaimer: FedRetire is an independent private financial planning tool developed by Bogdan Velesca. It is NOT affiliated with, endorsed by, or connected to the U.S. Office of Personnel Management (OPM), Thrift Savings Plan (TSP), Social Security Administration (SSA), or any U.S. government agency. Official figures should always be confirmed directly with your agency HR specialist or OPM/TSP statements. Not financial, tax, or legal advice.</div>
-<h2>Contact Support</h2>
-<p>Questions, bug reports, or refund/restore help: email <a href="mailto:support@zmeo.games?subject=FedRetire%20Support">support@zmeo.games</a>. We respond directly and never add your email to marketing lists.</p>
-<h2>Frequently Asked Questions</h2>
-<h3>Is FedRetire affiliated with OPM or the U.S. government?</h3><p>No. FedRetire is a 100% independent offline calculator built from published statutory formulas (5 U.S.C. Chapter 84, OPM 2087-hour sick-leave chart, and SECURE 2.0 RMD tables).</p>
-<h3>Do I need to connect my TSP or bank account?</h3><p>Never. All modeling stays privately on your iPhone with zero network requests.</p>
-<h3>How do I restore my Lifetime Pro purchase?</h3><p>Open Settings or the Pro upgrade sheet inside FedRetire and tap Restore Purchase.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FedRetire: FERS Pension, Supplement &amp; TSP Planner for iPhone</title>
+<meta name="description" content="Estimate your FERS pension at every retirement age, the 1.1% multiplier at 62, the FERS supplement earnings test and your TSP agency match. Private, offline iPhone app. Not affiliated with OPM or TSP.">
+<!-- AT LAUNCH (FedRetire, App Store id 6847139701), switch on three things:
+  1. In <head>, add:  <meta name="apple-itunes-app" content="app-id=6847139701">
+  2. Replace the <span class="soon">…</span> in the hero with:
+     <a class="store" href="https://apps.apple.com/app/id6847139701"><img src="../assets/app-store-badge.svg" alt="Download FedRetire on the App Store" width="162" height="54"></a>
+  3. In the MobileApplication JSON-LD, add:
+     "installUrl": "https://apps.apple.com/app/id6847139701",
+     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download. FedRetire Pro is an optional one-time in-app purchase." },
+-->
+<link rel="canonical" href="https://bogdanvelesca.github.io/app-legal/fedretire/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#F2F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FedRetire">
+<meta property="og:title" content="FedRetire: your FERS pension, supplement and TSP, estimated on your iPhone">
+<meta property="og:description" content="Slide across retirement ages and see your FERS annuity, the supplement and your TSP. No account, no login to any agency, nothing leaves the phone.">
+<meta property="og:url" content="https://bogdanvelesca.github.io/app-legal/fedretire/">
+<meta property="og:image" content="https://bogdanvelesca.github.io/app-legal/fedretire/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FedRetire icon and the Horizon screen with a monthly FERS estimate">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<style>
+:root {
+  --bg: #f2f5f8; --surface: #fff; --surface-2: #e7edf1; --ink: #0e1720; --muted: #485666;
+  --line: rgba(14, 23, 32, .12); --accent: #0d5c40; --accent-ink: #fff; --link: #0d5c40; --gold: #8c5b00; --gold-line: #c58e2b; --frame: #131b24;
+  --display: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0f14; --surface: #131b24; --surface-2: #0f161e; --ink: #f1f5f8; --muted: #a5b3c4;
+    --line: rgba(255, 255, 255, .11); --accent: #38ca8f; --accent-ink: #08130e; --link: #5fd9a7; --gold: #f2b84b; --gold-line: #f2b84b; --frame: #253140;
+  }
+}
+h1, h2 { font-weight: 600; letter-spacing: -.01em; }
+h1 em { font-style: italic; color: var(--accent); }
+.eyebrow { color: var(--gold); }
+.top .brand { font-family: var(--display); font-size: 1.15rem; }
+/* The "brief": the published formula, set like a statement */
+.brief { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold-line); border-radius: 6px; padding: 22px; max-width: 320px; width: 100%; box-shadow: 0 20px 50px -30px rgba(13, 92, 64, .45); }
+.brief h2 { font-size: 1.05rem; font-family: var(--font); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.brief .eq { font-family: var(--display); font-size: 1.35rem; line-height: 1.35; margin: 0 0 10px; }
+.brief .eq b { color: var(--accent); font-weight: 700; }
+.brief p { font-size: .9rem; color: var(--muted); margin: 0 0 12px; }
+.ages { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; font-variant-numeric: tabular-nums; font-size: .82rem; }
+.ages li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+.ages li.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.hero-art { flex-wrap: wrap; }
+@media (min-width: 900px) { .hero-art { flex-wrap: nowrap; align-items: center; } }
+.features li { border-radius: 6px; border-top: 3px solid var(--gold-line); }
+.features h3 { font-family: var(--display); font-size: 1.25rem; font-weight: 600; }
+.rules { display: grid; gap: 0; grid-template-columns: max-content 1fr; border-top: 1px solid var(--line); margin: 0 0 8px; }
+.rules dt, .rules dd { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.rules dt { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.rules dd { color: var(--muted); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "FedRetire: FERS & TSP Planner",
+  "alternateName": "FedRetire",
+  "description": "Private, offline iPhone retirement estimator for U.S. federal employees under FERS: pension at each retirement age, the 1.1% multiplier at 62, the FERS supplement and its earnings test, sick leave and military buyback, a lifetime income chart, a TSP projection and a TSP agency-match check. Independent; not affiliated with OPM, TSP or any government agency.",
+  "operatingSystem": "iOS 26.0 or later",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://bogdanvelesca.github.io/app-legal/fedretire/",
+  "image": "https://bogdanvelesca.github.io/app-legal/fedretire/icon.png",
+  "screenshot": "https://bogdanvelesca.github.io/app-legal/fedretire/shots/01.webp",
+  "author": { "@type": "Person", "name": "Bogdan Velesca" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How is the FERS basic annuity calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For most employees: your high-3 average salary × your years of creditable service × 1%. If you retire at 62 or later with at least 20 years of service, the multiplier is 1.1%. Law enforcement, firefighters and air traffic controllers under the special provisions get 1.7% for the first 20 years and 1% after. FedRetire applies these rules at every age from 50 to 70 so you can see the difference." } },
+    { "@type": "Question", "name": "When can I retire under FERS without a reduction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An immediate unreduced annuity starts at your minimum retirement age (MRA) with 30 years, at 60 with 20 years, or at 62 with 5 years. At your MRA with 10 to 29 years you can retire with a permanent 5% reduction for each year under 62, or postpone the annuity to lower or remove the reduction. FedRetire shows which rule applies at each age." } },
+    { "@type": "Question", "name": "What is the FERS supplement and the earnings test?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The FERS supplement (Special Retirement Supplement, SRS) bridges the Social Security you earned in federal service until age 62, when you retire on an immediate unreduced annuity before 62. If you earn wages above the annual Social Security earnings limit, the supplement is reduced. FedRetire includes the 2026 and 2027 limits and lets you add your own for later years. Special-provision retirees are exempt from the earnings test until their MRA." } },
+    { "@type": "Question", "name": "Can I lose the TSP agency match by front-loading?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The agency match is paid each pay period you contribute. If your contributions reach the IRS limit before the last pay period of the year, the remaining periods get no match. FedRetire's free match check flags this and shows a per-paycheck amount that keeps the match all year." } },
+    { "@type": "Question", "name": "Is FedRetire affiliated with OPM or TSP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. FedRetire is an independent app. It is not affiliated with, endorsed by or connected to the Office of Personnel Management, the Thrift Savings Plan, the Social Security Administration or any government agency. It uses the published FERS, TSP and IRS rules." } },
+    { "@type": "Question", "name": "How accurate are the estimates?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They are estimates from the inputs you type and the published formulas, shown in today's dollars without cost-of-living adjustments. Your official figures come from your agency's HR office and OPM. FedRetire is not financial, tax or legal advice." } },
+    { "@type": "Question", "name": "Do I have to connect my TSP or bank account?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. You type in your own numbers. FedRetire has no account, never asks for a login, and keeps everything on your iPhone." } },
+    { "@type": "Question", "name": "What is free and what does Pro add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Free: the retirement-age slider, your FERS profile, the lifetime income chart to 95, the TSP projection and the TSP match check. FedRetire Pro is a one-time purchase that adds Scenario A vs B with the break-even age, the SECURE 2.0 RMD schedule for Traditional TSP, and a Retirement Brief PDF. Family Sharing is included." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">FedRetire</a>
+  <nav aria-label="Page">
+    <a href="#features">What it shows</a>
+    <a href="#pricing">Free &amp; Pro</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">For federal employees under FERS</p>
+    <h1>Retire at your MRA, or stay <em>until 62</em>?</h1>
+    <p class="lede">FedRetire puts your pension, the FERS supplement, Social Security and your TSP on one timeline. Slide across retirement ages and watch the monthly numbers change. Everything is worked out on your iPhone: no account, no agency login.</p>
+    <div class="cta">
+      <span class="soon">Coming to the App Store</span>
+      <span class="muted">Free download. Pro is a one-time purchase.</span>
+    </div>
+    <ul class="facts">
+      <li>iPhone, iOS 26 or later</li>
+      <li>Works offline</li>
+      <li>No account, no login</li>
+      <li>Not a government app</li>
+    </ul>
+  </div>
+  <div class="hero-art">
+    <div class="brief">
+      <h2>FERS basic annuity</h2>
+      <p class="eq">High-3 × years × <b>1%</b></p>
+      <p><b>1.1%</b> if you retire at 62 or later with 20 or more years of service.</p>
+      <ul class="ages">
+        <li>MRA 57</li><li>Age 60</li><li class="on">62 · 1.1%</li><li>Age 65</li>
+      </ul>
+    </div>
+    <figure class="phone"><img src="shots/01.webp" width="600" height="1304" alt="FedRetire Horizon screen: at age 62, an estimated 3,017 dollars a month gross FERS pension and 2,034 dollars net, with the 1.1% multiplier explained." fetchpriority="high"></figure>
+  </div>
+</div>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What FedRetire shows you</h2>
+      <p>The questions people ask HR, worked out with the published FERS, TSP and IRS rules and your own numbers.</p>
+    </div>
+    <ul class="features">
+      <li><h3>Every retirement age, 50 to 70</h3><p>Immediate unreduced (MRA+30, 60+20, 62+5), the 1.1% multiplier, MRA+10 with its 5%-a-year reduction or a postponed annuity, and the special provisions for LEO, FF and ATC.</p></li>
+      <li><h3>Sick leave and military time</h3><p>Unused sick leave converted with OPM's 2,087-hour chart. It adds to the annuity and counts toward the 20 years for 1.1%, but never makes you eligible and never raises the supplement.</p></li>
+      <li><h3>Lifetime income to 95</h3><p>One stacked chart: pension, supplement until 62, Social Security and TSP withdrawals, with FEHB, survivor election and tax estimates. Today's dollars, no COLA.</p></li>
+      <li><h3>TSP match check, free</h3><p>Front-loading can hit the IRS limit early and quietly lose agency match. FedRetire flags it and shows a safe amount per pay period.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="screens-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="screens-h">Screens</h2></div>
+    <!-- Screenshots: replace a picture by writing a new capture over the same file name with
+         python3 tools/shot.py <capture.png> fedretire/shots/NN.webp  (600 x 1304), then check its caption. -->
+    <ul class="shots">
+      <li><figure><div class="phone"><img src="shots/01.webp" width="600" height="1304" loading="lazy" alt="Horizon: monthly FERS estimate at age 62 with the retirement-age slider."></div><figcaption><b>Horizon</b>Your pension at the age you pick.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/02.webp" width="600" height="1304" loading="lazy" alt="TSP and Compare: projected TSP at 62, Traditional and Roth balances, contribution and return, and a green note that the 5% agency match is protected."></div><figcaption><b>TSP &amp; match check</b>Keep the agency match every pay period.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/03.webp" width="600" height="1304" loading="lazy" alt="Profile and FERS: service category, birth year, minimum retirement age 57, high-3 salary, years of service, military buyback and unused sick leave."></div><figcaption><b>Your FERS profile</b>Birth year, high-3, service, sick leave.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/04.webp" width="600" height="1304" loading="lazy" alt="Scenario A versus Scenario B: retiring at 62 compared with 57, the monthly difference and the break-even age."></div><figcaption><b>Scenario A vs B <span class="tag">Pro</span></b>Two ages side by side, with break-even.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/05.webp" width="600" height="1304" loading="lazy" alt="Horizon in dark mode with the lifetime income chart from 57 to 95."></div><figcaption><b>Dark mode</b>The lifetime chart, stacked by source.</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="rules-h">
+  <div class="wrap faq">
+    <h2 id="rules-h">FERS retirement in four lines</h2>
+    <dl class="rules">
+      <dt>MRA + 30</dt><dd>Immediate, unreduced. Supplement until 62.</dd>
+      <dt>60 + 20</dt><dd>Immediate, unreduced. Supplement until 62.</dd>
+      <dt>62 + 5</dt><dd>Immediate, unreduced; 1.1% with 20+ years.</dd>
+      <dt>MRA + 10</dt><dd>Reduced 5% a year under 62, or postpone to cut the reduction.</dd>
+    </dl>
+    <p class="muted">Summary of the published FERS rules. Your agency's HR office confirms your own dates.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head"><h2>Free, with one optional upgrade</h2></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <ul>
+          <li>Retirement-age slider, ages 50 to 70</li>
+          <li>Your FERS profile, sick leave and military buyback</li>
+          <li>Lifetime income chart to 95</li>
+          <li>TSP projection</li>
+          <li>TSP agency-match check</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>FedRetire Pro</h3>
+        <ul>
+          <li>Scenario A vs B with the break-even age</li>
+          <li>SECURE 2.0 RMD schedule for Traditional TSP</li>
+          <li>Retirement Brief PDF for your spouse or planner</li>
+        </ul>
+        <p class="price-note">One-time purchase, no subscription, Family Sharing included. The App Store shows the price in your currency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap faq">
+    <h2>Questions federal employees ask</h2>
+    <details open><summary>How is the FERS basic annuity calculated?</summary><div><p>For most employees: your high-3 average salary × your years of creditable service × 1%. If you retire at 62 or later with at least 20 years of service, the multiplier is 1.1%. Law enforcement, firefighters and air traffic controllers under the special provisions get 1.7% for the first 20 years and 1% after. FedRetire applies these rules at every age from 50 to 70 so you can see the difference.</p></div></details>
+    <details><summary>When can I retire under FERS without a reduction?</summary><div><p>An immediate unreduced annuity starts at your minimum retirement age (MRA) with 30 years, at 60 with 20 years, or at 62 with 5 years. At your MRA with 10 to 29 years you can retire with a permanent 5% reduction for each year under 62, or postpone the annuity to lower or remove the reduction. FedRetire shows which rule applies at each age.</p></div></details>
+    <details><summary>What is the FERS supplement and the earnings test?</summary><div><p>The FERS supplement (Special Retirement Supplement, SRS) bridges the Social Security you earned in federal service until age 62, when you retire on an immediate unreduced annuity before 62. If you earn wages above the annual Social Security earnings limit, the supplement is reduced. FedRetire includes the 2026 and 2027 limits and lets you add your own for later years. Special-provision retirees are exempt from the earnings test until their MRA.</p></div></details>
+    <details><summary>Can I lose the TSP agency match by front-loading?</summary><div><p>Yes. The agency match is paid each pay period you contribute. If your contributions reach the IRS limit before the last pay period of the year, the remaining periods get no match. FedRetire's free match check flags this and shows a per-paycheck amount that keeps the match all year.</p></div></details>
+    <details><summary>Is FedRetire affiliated with OPM or TSP?</summary><div><p>No. FedRetire is an independent app. It is not affiliated with, endorsed by or connected to the Office of Personnel Management, the Thrift Savings Plan, the Social Security Administration or any government agency. It uses the published FERS, TSP and IRS rules.</p></div></details>
+    <details><summary>How accurate are the estimates?</summary><div><p>They are estimates from the inputs you type and the published formulas, shown in today's dollars without cost-of-living adjustments. Your official figures come from your agency's HR office and OPM. FedRetire is not financial, tax or legal advice.</p></div></details>
+    <details><summary>Do I have to connect my TSP or bank account?</summary><div><p>No. You type in your own numbers. FedRetire has no account, never asks for a login, and keeps everything on your iPhone.</p></div></details>
+    <details><summary>What is free and what does Pro add?</summary><div><p>Free: the retirement-age slider, your FERS profile, the lifetime income chart to 95, the TSP projection and the TSP match check. FedRetire Pro is a one-time purchase that adds Scenario A vs B with the break-even age, the SECURE 2.0 RMD schedule for Traditional TSP, and a Retirement Brief PDF. Family Sharing is included.</p></div></details>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Support</h2>
+    <div class="support-card">
+      <div>
+        <h3>Write to the developer</h3>
+        <p>A number that looks wrong for your case, a bug, or a rule you want covered: <a class="mail" href="mailto:support@zmeo.games?subject=FedRetire%20Support">support@zmeo.games</a></p>
+        <p class="muted">Never send your SSN, account numbers or official documents. Your address is used only to answer you.</p>
+      </div>
+      <div>
+        <h3>Purchases</h3>
+        <ul>
+          <li>Restore Pro: Settings › Restore Purchase.</li>
+          <li>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px"><strong>Independent, not government.</strong> FedRetire is not affiliated with, endorsed by or connected to the U.S. Office of Personnel Management (OPM), the Thrift Savings Plan (TSP), the Social Security Administration (SSA) or any U.S. government agency. Its results are estimates. Confirm official figures with your agency HR specialist and your OPM and TSP statements. Not financial, tax or legal advice.</p>
+  </div>
+</section>
 </main>
-<footer>© 2026 Bogdan Velesca · Independent iOS Developer · <a href="mailto:support@zmeo.games">support@zmeo.games</a></footer>
-</body></html>
+
+<footer class="wrap foot">
+  <nav aria-label="Legal">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="../">All apps</a>
+  </nav>
+  <p>© 2026 Bogdan Velesca, independent iOS developer.</p>
+</footer>
+</body>
+</html>

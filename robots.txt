@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bogdanvelesca.github.io/app-legal/sitemap.xml

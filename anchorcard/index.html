@@ -1,23 +1,268 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AnchorCard — Support</title>
-<link rel="stylesheet" href="../style.css">
-<style>:root { --accent:#52C4D4; }</style>
-</head><body><main>
-<nav>
-  <a href="./index.html">Support</a>
-  <a href="./privacy.html">Privacy Policy</a>
-  <a href="./terms.html">Terms of Use</a>
-</nav>
-<h1>AnchorCard Support</h1>
-<div class="meta">Private Offline Daily Diary Card & DBT Coping Skills Companion · Bundle ID: <code>com.bogdanvelesca.anchorcard</code></div>
-<div class="callout">Wellness & Crisis Safety Notice: AnchorCard is a personal self-reflection diary and DBT-informed coping skills tracker. It is NOT a medical device, clinical diagnosis tool, or substitute for professional mental-health care. If you are in crisis or immediate danger, call or text 988 (US/Canada), text HOME to 741741, visit findahelpline.com for free international lifelines, or contact local emergency services immediately.</div>
-<h2>Contact Support</h2>
-<p>Questions, bug reports, or refund/restore help: email <a href="mailto:support@zmeo.games?subject=AnchorCard%20Support">support@zmeo.games</a>. We respond directly and never add your email to marketing lists.</p>
-<h2>Frequently Asked Questions</h2>
-<h3>Where are my diary card entries stored?</h3><p>Exclusively on your iPhone. AnchorCard has no servers and no accounts. With AnchorCard Pro you can also export a 1-page Therapist PDF of your week.</p>
-<h3>How do I cancel or manage my Annual Pro trial/subscription?</h3><p>Open the iOS Settings app -> tap your Apple Account at the top -> Subscriptions -> AnchorCard.</p>
-<h3>How do I lock AnchorCard with Face ID?</h3><p>Open Settings inside AnchorCard and toggle Face ID Privacy Lock on.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnchorCard: Private Daily Diary Card &amp; Coping Skills Journal</title>
+<meta name="description" content="A calm, private diary card for iPhone: rate your emotions 0 to 5, log the coping skills you used, and see your week at a glance. Offline, no account, free Privacy Lock. Not a medical app.">
+<!-- AT LAUNCH (AnchorCard, App Store id 6847140029), switch on three things:
+  1. In <head>, add:  <meta name="apple-itunes-app" content="app-id=6847140029">
+  2. Replace the <span class="soon">…</span> in the hero with:
+     <a class="store" href="https://apps.apple.com/app/id6847140029"><img src="../assets/app-store-badge.svg" alt="Download AnchorCard on the App Store" width="162" height="54"></a>
+  3. In the MobileApplication JSON-LD, add:
+     "installUrl": "https://apps.apple.com/app/id6847140029",
+     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download. AnchorCard Pro is an optional annual subscription or one-time lifetime in-app purchase." },
+-->
+<link rel="canonical" href="https://bogdanvelesca.github.io/app-legal/anchorcard/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#F3F6F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1113" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnchorCard">
+<meta property="og:title" content="AnchorCard: a private daily diary card for iPhone">
+<meta property="og:description" content="Rate your emotions, log the coping skills you used, and see your week at a glance. Stays on your iPhone. No account, no cloud, no ads.">
+<meta property="og:url" content="https://bogdanvelesca.github.io/app-legal/anchorcard/">
+<meta property="og:image" content="https://bogdanvelesca.github.io/app-legal/anchorcard/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AnchorCard icon and the Today check-in screen">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+<style>
+:root {
+  --bg: #f3f6f5; --surface: #fff; --surface-2: #e6eeec; --ink: #121d20; --muted: #4a5a5e;
+  --line: rgba(18, 29, 32, .11); --accent: #0e5a66; --accent-ink: #fff; --link: #0e5a66; --warm: #9a4618; --frame: #141e22;
+  --display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 26px;
+  --t0: #e6eeec; --t1: #cfe3e2; --t2: #a9d2d3; --t3: #e9c3a6; --t4: #dc9a72; --t5: #c4733f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1113; --surface: #141e22; --surface-2: #10191c; --ink: #eff5f5; --muted: #a6b8bc;
+    --line: rgba(255, 255, 255, .10); --accent: #52c4d4; --accent-ink: #091416; --link: #7fd5e0; --warm: #f29559; --frame: #26363b;
+    --t0: #1c2a2e; --t1: #1f4246; --t2: #2a6a70; --t3: #6b4a35; --t4: #9a5f3a; --t5: #c4733f;
+  }
+}
+body { font-family: var(--display); }
+h1, h2 { font-weight: 700; letter-spacing: -.015em; }
+.eyebrow { color: var(--warm); text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.crisis { display: flex; gap: 10px; align-items: baseline; font-size: .95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-top: 22px; max-width: 34em; }
+.crisis b { color: var(--warm); white-space: nowrap; }
+/* Example week: the diary-card matrix, drawn in tiles */
+.week { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; width: 100%; max-width: 320px; box-shadow: 0 20px 50px -30px rgba(14, 90, 102, .5); }
+.week .cap { font-size: .8rem; color: var(--muted); margin: 0 0 10px; }
+.week table { border-collapse: separate; border-spacing: 4px; width: 100%; font-variant-numeric: tabular-nums; }
+.week th { font-size: .72rem; font-weight: 600; color: var(--muted); text-align: left; }
+.week thead th { text-align: center; }
+.week td { text-align: center; font-size: .82rem; font-weight: 700; border-radius: 7px; padding: 5px 0; color: var(--ink); }
+.v0 { background: var(--t0); } .v1 { background: var(--t1); } .v2 { background: var(--t2); } .v3 { background: var(--t3); } .v4 { background: var(--t4); } .v5 { background: var(--t5); color: #fff !important; }
+.hero-art { flex-wrap: wrap; }
+@media (min-width: 900px) { .hero-art { flex-wrap: nowrap; align-items: center; } }
+.features li { border: 0; background: var(--surface); }
+.features h3 { color: var(--accent); }
+.pillars { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 18px 0 0; }
+.pillars li { padding: 8px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+.lines { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); list-style: none; padding: 0; margin: 0 0 16px; }
+.lines li { background: var(--surface); border-radius: 14px; padding: 12px 16px; border: 1px solid var(--line); }
+.lines b { display: block; font-size: 1.15rem; color: var(--ink); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "AnchorCard: Daily Diary Card",
+  "alternateName": "AnchorCard",
+  "description": "A private, offline daily diary card and coping skills journal for iPhone: rate emotions from 0 to 5, track personal targets, log the coping skills you practiced and how well they worked, and see your week in a matrix. No account, no cloud, no ads. Not a medical device.",
+  "operatingSystem": "iOS 26.0 or later",
+  "applicationCategory": "LifestyleApplication",
+  "url": "https://bogdanvelesca.github.io/app-legal/anchorcard/",
+  "image": "https://bogdanvelesca.github.io/app-legal/anchorcard/icon.png",
+  "screenshot": "https://bogdanvelesca.github.io/app-legal/anchorcard/shots/01.webp",
+  "author": { "@type": "Person", "name": "Bogdan Velesca" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a diary card?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A diary card is a one-page daily log: how strong each emotion was, which urges or patterns showed up, which coping skills you used and how well they worked. Filled in every day, a week of cards shows patterns you would not notice day to day. AnchorCard keeps that card on your iPhone and takes about a minute a day." } },
+    { "@type": "Question", "name": "Is AnchorCard a DBT app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AnchorCard uses the diary-card format many people know from DBT-informed therapy, but it is not a DBT program and is not connected to any therapist, clinic or treatment. Its 24 coping skills are original and written in plain English. It is a personal journal, not a medical device, and it does not diagnose or treat anything." } },
+    { "@type": "Question", "name": "Where is my diary stored? Can anyone else read it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only on your iPhone, in files iOS encrypts while the phone is locked. AnchorCard has no account, no servers, no cloud sync, no ads and no analytics, so the developer never sees your entries. You can add a Privacy Lock with Face ID, Touch ID or your passcode, free, and the app hides its content in the app switcher." } },
+    { "@type": "Question", "name": "Can I back up or export my diary?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. AnchorCard has no backup, sync or full export of your entries; they stay in the app on this iPhone, and deleting the app deletes them. With Pro you can export one week at a time as a PDF to print or share." } },
+    { "@type": "Question", "name": "What is free and what does Pro add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Free: daily check-ins, your last 7 days in Today and Week, all 24 coping skills, the Privacy Lock, reminders, the widget and the crisis resources. AnchorCard Pro adds your full history beyond 7 days, your own custom targets, and the landscape weekly PDF. Pro is a yearly subscription or a one-time lifetime purchase." } },
+    { "@type": "Question", "name": "Will a reminder or the widget show what I wrote?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The optional daily reminder never shows journal details on your Lock Screen, and the widget shows only a discreet weekly check-in and skills count, never your emotions." } },
+    { "@type": "Question", "name": "What if I am in crisis?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AnchorCard is not a crisis service. In the US or Canada call or text 988. In the UK call Samaritans on 116 123 or NHS 111. In Australia call Lifeline on 13 11 14. Elsewhere, find a free line at findahelpline.com, or call your local emergency number. The app keeps these one tap away." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">AnchorCard</a>
+  <nav aria-label="Page">
+    <a href="#features">How it works</a>
+    <a href="#pricing">Free &amp; Pro</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">A private diary card for your iPhone</p>
+    <h1>One minute a day. A clearer week.</h1>
+    <p class="lede">Rate how strong each emotion was, tick the coping skills you used, and add a short note. AnchorCard lays your week out on one card so you can see what actually helped. It all stays on your iPhone.</p>
+    <div class="cta">
+      <span class="soon">Coming to the App Store</span>
+      <span class="muted">Free download, with an optional Pro.</span>
+    </div>
+    <ul class="facts">
+      <li>iPhone, iOS 26 or later</li>
+      <li>Works offline</li>
+      <li>No account, no cloud</li>
+      <li>Free Face ID lock</li>
+    </ul>
+    <p class="crisis"><b>In crisis?</b><span>AnchorCard is not a crisis service. In the US or Canada call or text 988; elsewhere find a free line at <a href="https://findahelpline.com">findahelpline.com</a>.</span></p>
+  </div>
+  <div class="hero-art">
+    <div class="week" role="img" aria-label="An example week on a diary card: anxiety, sadness, overwhelm and calm rated 0 to 5 for each day, with the number of skills used.">
+      <p class="cap">Example week · 0 none to 5 very strong</p>
+      <table aria-hidden="true">
+        <thead><tr><td></td><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th><th scope="col">S</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Anxiety</th><td class="v3">3</td><td class="v1">1</td><td class="v3">3</td><td class="v2">2</td><td class="v1">1</td><td class="v1">1</td><td class="v0">0</td></tr>
+          <tr><th scope="row">Sadness</th><td class="v1">1</td><td class="v2">2</td><td class="v2">2</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td><td class="v1">1</td></tr>
+          <tr><th scope="row">Overwhelm</th><td class="v4">4</td><td class="v3">3</td><td class="v1">1</td><td class="v2">2</td><td class="v1">1</td><td class="v0">0</td><td class="v1">1</td></tr>
+          <tr><th scope="row">Calm</th><td class="v1">1</td><td class="v2">2</td><td class="v3">3</td><td class="v3">3</td><td class="v4">4</td><td class="v4">4</td><td class="v5">5</td></tr>
+          <tr><th scope="row">Skills</th><td class="v2">2</td><td class="v2">2</td><td class="v3">3</td><td class="v2">2</td><td class="v3">3</td><td class="v2">2</td><td class="v3">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="phone"><img src="shots/01.webp" width="600" height="1304" alt="AnchorCard Today screen: daily check-in with anxiety, sadness, anger, overwhelm and calm each rated from 0 to 5." fetchpriority="high"></figure>
+  </div>
+</div>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>No streaks to lose and no guilt for a missed day: the steadiness counter allows two grace days a week.</p>
+    </div>
+    <ul class="features">
+      <li><h3>Check in</h3><p>Rate anxiety, sadness, anger, overwhelm and calm from 0 to 5, score personal targets such as avoidance or rumination, and write a short note.</p></li>
+      <li><h3>Log your skills</h3><p>Tick the coping skills you practised and rate how well they worked, from 0 to 7.</p></li>
+      <li><h3>See the week</h3><p>A Monday-to-Sunday matrix, tinted by intensity, next to a chart of emotion intensity against skills practised.</p></li>
+      <li><h3>Keep it private</h3><p>Optional Privacy Lock with Face ID, Touch ID or your passcode, free for everyone. Reminders and the widget never show what you wrote.</p></li>
+    </ul>
+    <h3 style="margin-top:36px">24 original coping skills in four groups</h3>
+    <ul class="pillars"><li>Mindfulness</li><li>Distress Tolerance</li><li>Emotion Balance</li><li>Relationships</li></ul>
+  </div>
+</section>
+
+<section aria-labelledby="screens-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="screens-h">Screens</h2></div>
+    <!-- Screenshots: replace a picture by writing a new capture over the same file name with
+         python3 tools/shot.py <capture.png> anchorcard/shots/NN.webp  (600 x 1304), then check its caption. -->
+    <ul class="shots">
+      <li><figure><div class="phone"><img src="shots/01.webp" width="600" height="1304" loading="lazy" alt="Today: the daily check-in with emotions rated 0 to 5."></div><figcaption><b>Today</b>The check-in, one row per emotion.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/02.webp" width="600" height="1304" loading="lazy" alt="Week: the 7-day diary matrix with logged days, skills used and average distress."></div><figcaption><b>Week</b>Seven days on one card.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/03.webp" width="600" height="1304" loading="lazy" alt="Skills: a list of coping skills such as Anchor Breath and Five Senses Scan, with a support banner at the top."></div><figcaption><b>Skills</b>Step-by-step, one tap to log.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/04.webp" width="600" height="1304" loading="lazy" alt="Today in dark mode: coping skills practised and their effectiveness rating."></div><figcaption><b>Dark mode</b>Skills and how well they worked.</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing" class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>Free for every day. Pro for the long view.</h2></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <ul>
+          <li>Daily check-ins</li>
+          <li>Your last 7 days in Today and Week</li>
+          <li>All 24 coping skills</li>
+          <li>Privacy Lock with Face ID, Touch ID or passcode</li>
+          <li>Reminders and the widget</li>
+          <li>Crisis and support resources</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>AnchorCard Pro</h3>
+        <ul>
+          <li>Your full history beyond 7 days</li>
+          <li>Your own custom targets</li>
+          <li>Landscape weekly PDF, made on your iPhone, to print or share</li>
+        </ul>
+        <p class="price-note">A yearly subscription or a one-time lifetime purchase. Entries older than 7 days stay saved on your iPhone either way and open with Pro. The App Store shows prices in your currency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details open><summary>What is a diary card?</summary><div><p>A diary card is a one-page daily log: how strong each emotion was, which urges or patterns showed up, which coping skills you used and how well they worked. Filled in every day, a week of cards shows patterns you would not notice day to day. AnchorCard keeps that card on your iPhone and takes about a minute a day.</p></div></details>
+    <details><summary>Is AnchorCard a DBT app?</summary><div><p>AnchorCard uses the diary-card format many people know from DBT-informed therapy, but it is not a DBT program and is not connected to any therapist, clinic or treatment. Its 24 coping skills are original and written in plain English. It is a personal journal, not a medical device, and it does not diagnose or treat anything.</p></div></details>
+    <details><summary>Where is my diary stored? Can anyone else read it?</summary><div><p>Only on your iPhone, in files iOS encrypts while the phone is locked. AnchorCard has no account, no servers, no cloud sync, no ads and no analytics, so the developer never sees your entries. You can add a Privacy Lock with Face ID, Touch ID or your passcode, free, and the app hides its content in the app switcher.</p></div></details>
+    <details><summary>Can I back up or export my diary?</summary><div><p>No. AnchorCard has no backup, sync or full export of your entries; they stay in the app on this iPhone, and deleting the app deletes them. With Pro you can export one week at a time as a PDF to print or share.</p></div></details>
+    <details><summary>What is free and what does Pro add?</summary><div><p>Free: daily check-ins, your last 7 days in Today and Week, all 24 coping skills, the Privacy Lock, reminders, the widget and the crisis resources. AnchorCard Pro adds your full history beyond 7 days, your own custom targets, and the landscape weekly PDF. Pro is a yearly subscription or a one-time lifetime purchase.</p></div></details>
+    <details><summary>Will a reminder or the widget show what I wrote?</summary><div><p>No. The optional daily reminder never shows journal details on your Lock Screen, and the widget shows only a discreet weekly check-in and skills count, never your emotions.</p></div></details>
+    <details><summary>What if I am in crisis?</summary><div><p>AnchorCard is not a crisis service. In the US or Canada call or text 988. In the UK call Samaritans on 116 123 or NHS 111. In Australia call Lifeline on 13 11 14. Elsewhere, find a free line at findahelpline.com, or call your local emergency number. The app keeps these one tap away.</p></div></details>
+  </div>
+</section>
+
+<section id="support" class="band">
+  <div class="wrap">
+    <h2>Support</h2>
+    <div class="support-card">
+      <div>
+        <h3>Write to the developer</h3>
+        <p>A bug, a question about the app or your purchase: <a class="mail" href="mailto:support@zmeo.games?subject=AnchorCard%20Support">support@zmeo.games</a></p>
+        <p class="muted">Please do not send diary entries or health details by email. Your address is used only to answer you. This inbox is not monitored for emergencies.</p>
+      </div>
+      <div>
+        <h3>Purchases</h3>
+        <ul>
+          <li>Restore Pro: Settings in AnchorCard › Restore Purchases.</li>
+          <li>Manage or cancel the yearly plan: iPhone Settings › your name › Subscriptions.</li>
+          <li>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:32px">Free support lines</h3>
+    <ul class="lines">
+      <li><b>988</b>US and Canada, call or text</li>
+      <li><b>116 123</b>Samaritans, UK</li>
+      <li><b>111</b>NHS, UK</li>
+      <li><b>13 11 14</b>Lifeline, Australia</li>
+      <li><b><a href="https://findahelpline.com">findahelpline.com</a></b>Every other country</li>
+    </ul>
+    <p class="note"><strong>Not medical care.</strong> AnchorCard is a personal self-reflection journal. It is not a medical device, does not diagnose or treat any condition, and is not a substitute for professional care.</p>
+  </div>
+</section>
 </main>
-<footer>© 2026 Bogdan Velesca · Independent iOS Developer · <a href="mailto:support@zmeo.games">support@zmeo.games</a></footer>
-</body></html>
+
+<footer class="wrap foot">
+  <nav aria-label="Legal">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="../">All apps</a>
+  </nav>
+  <p>© 2026 Bogdan Velesca, independent iOS developer.</p>
+</footer>
+</body>
+</html>

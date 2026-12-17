@@ -1,42 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SpoolFit — Offline Pipe Offset, ASME Schedule &amp; Flange Torque Calculator for iPhone</title>
-<meta name="description" content="100% offline iOS calculator for pipefitters, steamfitters, and HVAC pros: 45° rolling offsets, 1/16&quot; cut lengths, ASME B36.10M/B16.5 pipe &amp; flange tables, star-pattern bolt torque, and PDF cut sheets.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpoolFit: Rolling Offset Calculator for Pipefitters (iPhone)</title>
+<meta name="description" content="Rolling and simple offsets with elbow take-off, cut lengths to 1/16&quot;, pipe schedule and flange tables, and the star tightening order. Works offline on iPhone. Free download, one-time Pro.">
 <meta name="apple-itunes-app" content="app-id=6847139615">
 <link rel="canonical" href="https://bogdanvelesca.github.io/app-legal/pipefit-pro/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#F1EDE5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F15" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SpoolFit — Offline Pipe Offset, ASME Schedule &amp; Flange Torque Calculator for iPhone">
-<meta property="og:description" content="100% offline iOS calculator for pipefitters, steamfitters, and HVAC pros: 45° rolling offsets, 1/16&quot; cut lengths, ASME B36.10M/B16.5 pipe &amp; flange tables, star-pattern bolt torque, and PDF cut sheets.">
+<meta property="og:site_name" content="SpoolFit">
+<meta property="og:title" content="SpoolFit: rolling offsets, cut lengths and pipe tables on iPhone">
+<meta property="og:description" content="Type rise and roll in feet, inches and sixteenths. Get travel, elbow take-off and the piece to cut. Offline, no account.">
 <meta property="og:url" content="https://bogdanvelesca.github.io/app-legal/pipefit-pro/">
-<link rel="stylesheet" href="../style.css">
+<meta property="og:image" content="https://bogdanvelesca.github.io/app-legal/pipefit-pro/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SpoolFit icon and the Offsets screen showing a 1' 7&quot; cut">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
 <style>
-:root { --accent:#FF7A38; }
-.cta { display:inline-block; margin:16px 0 6px; padding:12px 20px; border-radius:12px; background:var(--accent); color:#0B1018; font-weight:700; text-decoration:none; font-size:15px; }
-.cta:hover { opacity:0.92; text-decoration:none; }
-.price-note { color:var(--muted); font-size:13px; margin:4px 0 20px; }
-ul.features { padding-left:20px; margin:10px 0 22px; }
-ul.features li { margin-bottom:8px; }
+:root {
+  --bg: #f1ede5; --surface: #fffdf8; --surface-2: #e8e2d6; --ink: #0f141c; --muted: #495464;
+  --line: rgba(15, 20, 28, .14); --accent: #b53807; --accent-ink: #fff; --link: #9c3006; --frame: #141b25;
+  --grid: rgba(11, 94, 124, .07); --cad: #0b0f15; --cad-2: #141b25; --cad-ink: #f2f5f9; --cad-muted: #99a7ba; --cut: #ff7a38; --dim: #4dc4f0;
+  --radius: 12px; --radius-sm: 8px;
+  --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f15; --surface: #141b25; --surface-2: #111823; --ink: #f2f5f9; --muted: #a9b5c6;
+    --line: rgba(255, 255, 255, .12); --accent: #ff7a38; --accent-ink: #0b0f15; --link: #ff9a66; --frame: #2a3442;
+    --grid: rgba(77, 196, 240, .06);
+  }
+}
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+h1, h2 { font-weight: 800; }
+.band { background: color-mix(in srgb, var(--surface-2) 80%, transparent); }
+/* CAD readout card: the worked example */
+.readout { background: var(--cad); color: var(--cad-ink); border-radius: 14px; padding: 18px 18px 16px; width: 100%; max-width: 300px; font-family: var(--mono); font-variant-numeric: tabular-nums; box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .6); border: 1px solid #263142; }
+.readout .lbl { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cad-muted); }
+.readout .cut { font-size: 2.4rem; font-weight: 700; color: var(--cut); line-height: 1.1; margin: 4px 0 12px; }
+.readout dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.readout dl div { background: var(--cad-2); border-radius: 8px; padding: 8px 10px; }
+.readout dt { font-size: .72rem; color: var(--cad-muted); }
+.readout dd { margin: 0; font-weight: 600; }
+.readout svg { display: block; width: 100%; height: auto; margin: 4px 0 12px; }
+.readout .chip { float: right; font-size: .7rem; color: var(--dim); border: 1px solid var(--dim); border-radius: 999px; padding: 1px 8px; }
+.hero-art { flex-wrap: wrap; }
+@media (min-width: 900px) { .hero-art { flex-wrap: nowrap; align-items: flex-end; } .hero-art .readout { margin-bottom: 40px; } }
+.features li { border-top: 3px solid var(--accent); }
+.features h3::before { content: attr(data-n); font-family: var(--mono); font-size: .8rem; color: var(--accent); margin-right: 8px; }
+.formula { font-family: var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 1em; overflow-x: auto; color: var(--ink); }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": "MobileApplication",
   "name": "SpoolFit: Pipe Offset & Flange",
+  "alternateName": "SpoolFit",
+  "description": "Offline iPhone calculator for pipefitters: rolling and simple offsets with butt-weld elbow take-off, cut lengths to 1/16 inch, grade and slope, pipe schedule and Class 150/300 flange tables, the star tightening order, Hazen-Williams flow, a Job Tape and PDF cut sheets.",
   "operatingSystem": "iOS 26.0 or later",
   "applicationCategory": "UtilitiesApplication",
   "url": "https://bogdanvelesca.github.io/app-legal/pipefit-pro/",
-  "downloadUrl": "https://apps.apple.com/us/app/id6847139615",
+  "installUrl": "https://apps.apple.com/app/id6847139615",
+  "image": "https://bogdanvelesca.github.io/app-legal/pipefit-pro/icon.png",
+  "screenshot": "https://bogdanvelesca.github.io/app-legal/pipefit-pro/shots/01.webp",
   "offers": {
     "@type": "Offer",
-    "price": "19.99",
+    "price": "0",
     "priceCurrency": "USD",
-    "description": "$19.99 one-time Lifetime Pro unlock (no subscription)"
+    "description": "Free download. SpoolFit Pro is an optional one-time in-app purchase; no subscription."
   },
-  "author": {
-    "@type": "Person",
-    "name": "Bogdan Velesca"
-  },
-  "description": "100% offline iOS calculator for pipefitters, steamfitters, and HVAC pros: 45\u00b0 rolling offsets, 1/16\" cut lengths, ASME B36.10M/B16.5 pipe & flange tables, star-pattern bolt torque, and PDF cut sheets."
+  "author": { "@type": "Person", "name": "Bogdan Velesca" }
 }
 </script>
 <script type="application/ld+json">
@@ -44,72 +87,192 @@ ul.features li { margin-bottom:8px; }
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Does SpoolFit work without cell service?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Every calculator, ASME pipe table (Schedules 10S\u2013160), flange bolt star sequence, and PDF export works 100% offline."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate a 45\u00b0 rolling offset with elbow take-off?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Enter Rise and Roll in feet-inch-fractions (like 1' 4-3/8\") or millimeters, pick your fitting angle and long/short-radius elbow, and SpoolFit draws the live isometric blueprint with Travel and exact Cut Length."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I switch between imperial (ft-in) and metric (mm)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open Settings \u2192 Measurement Units inside SpoolFit and switch between Imperial (ft-in) and Metric (mm) in one tap."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I restore my Lifetime Pro purchase on a new iPhone?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open Settings or the Upgrade screen inside SpoolFit and tap Restore Purchases while signed into the same Apple Account."
-      }
-    }
+    { "@type": "Question", "name": "How do you calculate a rolling offset?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Find the true offset first: the square root of rise squared plus roll squared. Divide the true offset by the sine of the fitting angle to get the travel (for 45° fittings that is true offset × 1.414). Then subtract the take-off of both elbows to get the piece to cut. Example: rise 12\", roll 12\", 4\" long-radius 45° elbows. True offset = 16.97\", travel = 24\", each elbow takes 2-1/2\", so the cut is 19\" (1' 7\"). SpoolFit does this as you type and draws it." } },
+    { "@type": "Question", "name": "Does SpoolFit work without cell service?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every calculator, table and the PDF export work with no signal at all. There is no account, no ads and no tracking." } },
+    { "@type": "Question", "name": "What is free and what does Pro add?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Free: simple and rolling offsets, the grade calculator, Schedule 40 pipe specs, Class 150 flanges with the tightening order, the flow calculator, widgets, and up to 5 Job Tape entries. SpoolFit Pro adds Schedules 10S, 80 and 160, Class 300 flanges, unlimited Job Tape entries and the PDF cut sheet." } },
+    { "@type": "Question", "name": "Is SpoolFit Pro a subscription?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Pro is a one-time in-app purchase. The App Store shows the price in your own currency before you buy." } },
+    { "@type": "Question", "name": "Does SpoolFit give flange bolt torque values?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It shows the flange dimensions, stud count, stud size and length, wrench size, and the star-pattern order to tighten the studs in 30%, 60% and 100% passes. Take the torque value itself from your project spec or the gasket manufacturer." } },
+    { "@type": "Question", "name": "Which pipe schedules and flange classes are included?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Pipe from 1/8\" to 24\" in Schedules 10S, 40, 80 and 160, and raised-face flanges from 1/2\" to 24\" in Class 150 and Class 300. Higher classes such as 600 are not included." } },
+    { "@type": "Question", "name": "Can I use millimeters instead of feet and inches?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Settings, under Units, switch between Imperial (ft-in) and Metric (mm). Offsets, pipe tables and the Job Tape follow your choice." } },
+    { "@type": "Question", "name": "How do I restore Pro on a new iPhone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sign in with the same Apple Account, open Settings in SpoolFit and tap Restore Purchases." } }
   ]
 }
 </script>
-</head><body><main>
-<nav>
-  <a href="./index.html">Overview &amp; Support</a>
-  <a href="./privacy.html">Privacy Policy</a>
-  <a href="./terms.html">Terms of Use</a>
-</nav>
-<h1>SpoolFit: Pipe Offset &amp; Flange</h1>
-<div class="meta">Offline Rolling Offsets, ASME Pipe Schedules &amp; Flange Bolt Torque · Bundle ID: <code>com.bogdanvelesca.pipefitpro</code></div>
-<p>100% offline iOS calculator for pipefitters, steamfitters, and HVAC pros: 45° rolling offsets, 1/16&quot; cut lengths, ASME B36.10M/B16.5 pipe &amp; flange tables, star-pattern bolt torque, and PDF cut sheets.</p>
-<a class="cta" href="https://apps.apple.com/us/app/id6847139615">Download SpoolFit on the App Store</a>
-<div class="price-note">iPhone · 100% Offline · Zero Accounts · $19.99 one-time Lifetime Pro unlock (no subscription)</div>
-<h2>Key Capabilities</h2>
-<ul class="features">
-  <li>Instant rolling offset, simple offset, and pipe grade/slope solver with 22.5°, 30°, 45°, 60° presets and custom angles</li>
-  <li>Feet-inch-fraction (1/16&quot;) and metric (mm) input with long-radius (1.5D) and short-radius (1.0D) butt-weld elbow take-offs</li>
-  <li>High-contrast dark CAD isometric blueprint showing Rise, Roll, True Offset, Travel, and Exact Cut Length</li>
-  <li>ASME B36.10M / B36.19M pipe schedules (10S–160), ASME B16.5 flange bolt star sequences, and one-tap PDF cut sheets</li>
-  <li>100% offline with zero cell signal required, zero accounts, and one-time $19.99 Lifetime Pro unlock (no yearly subscription)</li>
-</ul>
-<div class="callout">Engineering Reference Disclaimer: SpoolFit provides dimensional and hydraulic calculations aligned with ASME B36.10M, ASME B36.19M, ASME B16.5, and Hazen-Williams reference formulas for field convenience. Always verify critical pressure, structural, and torque specifications against stamped project engineering drawings and governing codes.</div>
-<h2>Frequently Asked Questions</h2>
-<h3>Does SpoolFit work without cell service?</h3>
-<p>Yes. Every calculator, ASME pipe table (Schedules 10S–160), flange bolt star sequence, and PDF export works 100% offline.</p>
-<h3>How do I calculate a 45° rolling offset with elbow take-off?</h3>
-<p>Enter Rise and Roll in feet-inch-fractions (like 1&#x27; 4-3/8&quot;) or millimeters, pick your fitting angle and long/short-radius elbow, and SpoolFit draws the live isometric blueprint with Travel and exact Cut Length.</p>
-<h3>How do I switch between imperial (ft-in) and metric (mm)?</h3>
-<p>Open Settings → Measurement Units inside SpoolFit and switch between Imperial (ft-in) and Metric (mm) in one tap.</p>
-<h3>How do I restore my Lifetime Pro purchase on a new iPhone?</h3>
-<p>Open Settings or the Upgrade screen inside SpoolFit and tap Restore Purchases while signed into the same Apple Account.</p>
-<h2>Contact Support</h2>
-<p>Questions, bug reports, or refund/restore help: email <a href="mailto:support@zmeo.games?subject=SpoolFit%20Support">support@zmeo.games</a>. We respond directly and never add your email to marketing lists.</p>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">SpoolFit</a>
+  <nav aria-label="Page">
+    <a href="#features">Features</a>
+    <a href="#pricing">Free &amp; Pro</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">For pipefitters, steamfitters and HVAC fitters</p>
+    <h1>Rolling offsets and cut lengths, worked out on your iPhone.</h1>
+    <p class="lede">Type the rise and roll in feet, inches and sixteenths. SpoolFit gives you the travel, the elbow take-off and the piece to cut, and draws the offset. It works in a basement with no signal.</p>
+    <div class="cta">
+      <a class="store" href="https://apps.apple.com/app/id6847139615"><img src="../assets/app-store-badge.svg" alt="Download SpoolFit on the App Store" width="162" height="54"></a>
+      <span class="muted">Free download. Pro is a one-time purchase, no subscription.</span>
+    </div>
+    <ul class="facts">
+      <li>iPhone, iOS 26 or later</li>
+      <li>Works offline</li>
+      <li>No account</li>
+      <li>No ads, no tracking</li>
+    </ul>
+  </div>
+  <div class="hero-art">
+    <div class="readout" role="img" aria-label="Worked example: rise 12 inches, roll 12 inches, 4 inch long-radius 45 degree elbows. True offset 16.97 inches, travel 24 inches, take-off 5 inches, cut 1 foot 7 inches.">
+      <span class="chip">4" LR · 45°</span>
+      <div class="lbl">Cut length</div>
+      <div class="cut">1' 7"</div>
+      <svg viewBox="0 0 260 110" aria-hidden="true">
+        <g fill="none" stroke-width="2">
+          <path d="M14 96H70" stroke="#99a7ba"/>
+          <path d="M70 96L186 22" stroke="#f2f5f9" stroke-width="4" stroke-linecap="round"/>
+          <path d="M186 22H246" stroke="#99a7ba"/>
+          <path d="M70 96V22" stroke="#ff7a38" stroke-dasharray="4 4"/>
+          <path d="M70 22H186" stroke="#4dc4f0" stroke-dasharray="4 4"/>
+        </g>
+        <circle cx="70" cy="96" r="5" fill="#ff7a38"/><circle cx="186" cy="22" r="5" fill="#ff7a38"/>
+        <text x="10" y="64" fill="#ff7a38" font-size="11" font-family="ui-monospace,Menlo,monospace">RISE 12"</text>
+        <text x="100" y="16" fill="#4dc4f0" font-size="11" font-family="ui-monospace,Menlo,monospace">ROLL 12"</text>
+        <text x="138" y="76" fill="#f2f5f9" font-size="11" font-family="ui-monospace,Menlo,monospace">TRAVEL 24"</text>
+      </svg>
+      <dl>
+        <div><dt>True offset</dt><dd>16.97"</dd></div>
+        <div><dt>Travel</dt><dd>24"</dd></div>
+        <div><dt>Take-off ×2</dt><dd>5"</dd></div>
+        <div><dt>Cut</dt><dd>19"</dd></div>
+      </dl>
+    </div>
+    <figure class="phone"><img src="shots/01.webp" width="600" height="1304" alt="SpoolFit Offsets screen: rolling offset with a cut length of 1 foot 7 inches, travel, run, take-off and an isometric drawing of the offset." fetchpriority="high"></figure>
+  </div>
+</div>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What SpoolFit does</h2>
+      <p>The math you would otherwise do on the back of a cardboard box, with the pipe and flange numbers you would otherwise look up in a book.</p>
+    </div>
+    <ul class="features">
+      <li><h3 data-n="01">Rolling and simple offsets</h3><p>22.5°, 30°, 45°, 60° or any angle. Long-radius (1.5D) or short-radius (1D) butt-weld elbows. You get true offset, travel, run, take-off and the cut, to 1/16".</p></li>
+      <li><h3 data-n="02">Grade and slope</h3><p>Drop over a run from inches per foot or percent, with the end elevation and the pitch angle.</p></li>
+      <li><h3 data-n="03">Pipe tables, 1/8" to 24"</h3><p>OD, ID, wall, internal area, dry carbon-steel weight, water capacity and water-filled weight. Schedule 40 is free; 10S, 80 and 160 come with Pro.</p></li>
+      <li><h3 data-n="04">Flanges and the tightening order</h3><p>Class 150 and Class 300 raised-face flanges: OD, bolt circle, stud count, stud size and length, wrench size, and a star pattern that steps you stud by stud.</p></li>
+      <li><h3 data-n="05">Flow check</h3><p>Hazen-Williams velocity, friction loss per 100 ft and head loss, with a warning when the line runs over 8 ft/s.</p></li>
+      <li><h3 data-n="06">Job Tape, PDF and widgets</h3><p>Save cuts and specs on a running tape. With Pro, print it as a PDF cut sheet or AirDrop it to the shop. Widgets show your last cut or a pinned pipe.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="screens-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="screens-h">Screens</h2></div>
+    <!-- Screenshots: replace a picture by writing a new capture over the same file name with
+         python3 tools/shot.py <capture.png> pipefit-pro/shots/NN.webp  (600 x 1304), then check its caption. -->
+    <ul class="shots">
+      <li><figure><div class="phone"><img src="shots/01.webp" width="600" height="1304" loading="lazy" alt="Rolling offset in light mode with the cut length at the top and the isometric drawing below."></div><figcaption><b>Offsets</b>The cut stays on top while you type.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/02.webp" width="600" height="1304" loading="lazy" alt="Pipe and Flange screen with 4 inch Schedule 40 pipe: outside diameter 4.500, inside 4.026, wall 0.237, dry weight 10.80 pounds per foot."></div><figcaption><b>Pipe tables</b>Size, schedule, weights and water capacity.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/03.webp" width="600" height="1304" loading="lazy" alt="Class 300 flange screen with an 8-stud star tightening pattern, step 4 of 8."></div><figcaption><b>Flange tightening order <span class="tag">Pro</span></b>Class 300 shown; Class 150 is free.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/04.webp" width="600" height="1304" loading="lazy" alt="Flow and Tape screen: line velocity 4.54 feet per second, pressure loss and a velocity chart by pipe size."></div><figcaption><b>Flow &amp; Tape</b>Velocity, friction loss and your saved cuts.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/05.webp" width="600" height="1304" loading="lazy" alt="The Offsets screen in dark mode."></div><figcaption><b>Dark mode</b>Easy on the eyes in a dim plant room.</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing" class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>Free, and Pro once</h2><p>Most fitters can do a day's offsets on the free version. Pro is for the bigger tables and the paperwork.</p></div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <ul>
+          <li>Simple and rolling offsets, all angles and elbows</li>
+          <li>Grade and slope</li>
+          <li>Schedule 40 pipe specs, 1/8" to 24"</li>
+          <li>Class 150 flanges with the tightening order</li>
+          <li>Flow calculator</li>
+          <li>Widgets and Shortcuts</li>
+          <li>Up to 5 Job Tape entries</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>SpoolFit Pro</h3>
+        <ul>
+          <li>Schedules 10S, 80 and 160</li>
+          <li>Class 300 flanges</li>
+          <li>Unlimited Job Tape entries</li>
+          <li>PDF cut sheet to print or share</li>
+        </ul>
+        <p class="price-note">One-time purchase, no subscription. The App Store shows the price in your currency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions fitters ask</h2>
+    <details open><summary>How do you calculate a rolling offset?</summary><div>
+      <p>Find the true offset first: the square root of rise squared plus roll squared. Divide the true offset by the sine of the fitting angle to get the travel (for 45° fittings that is true offset × 1.414). Then subtract the take-off of both elbows to get the piece to cut. Example: rise 12", roll 12", 4" long-radius 45° elbows. True offset = 16.97", travel = 24", each elbow takes 2-1/2", so the cut is 19" (1' 7"). SpoolFit does this as you type and draws it.</p>
+      <p class="formula">true offset = √(rise² + roll²)<br>travel = true offset ÷ sin(angle)<br>cut = travel − 2 × elbow take-off</p>
+    </div></details>
+    <details><summary>Does SpoolFit work without cell service?</summary><div><p>Yes. Every calculator, table and the PDF export work with no signal at all. There is no account, no ads and no tracking.</p></div></details>
+    <details><summary>What is free and what does Pro add?</summary><div><p>Free: simple and rolling offsets, the grade calculator, Schedule 40 pipe specs, Class 150 flanges with the tightening order, the flow calculator, widgets, and up to 5 Job Tape entries. SpoolFit Pro adds Schedules 10S, 80 and 160, Class 300 flanges, unlimited Job Tape entries and the PDF cut sheet.</p></div></details>
+    <details><summary>Is SpoolFit Pro a subscription?</summary><div><p>No. Pro is a one-time in-app purchase. The App Store shows the price in your own currency before you buy.</p></div></details>
+    <details><summary>Does SpoolFit give flange bolt torque values?</summary><div><p>No. It shows the flange dimensions, stud count, stud size and length, wrench size, and the star-pattern order to tighten the studs in 30%, 60% and 100% passes. Take the torque value itself from your project spec or the gasket manufacturer.</p></div></details>
+    <details><summary>Which pipe schedules and flange classes are included?</summary><div><p>Pipe from 1/8" to 24" in Schedules 10S, 40, 80 and 160, and raised-face flanges from 1/2" to 24" in Class 150 and Class 300. Higher classes such as 600 are not included.</p></div></details>
+    <details><summary>Can I use millimeters instead of feet and inches?</summary><div><p>Yes. In Settings, under Units, switch between Imperial (ft-in) and Metric (mm). Offsets, pipe tables and the Job Tape follow your choice.</p></div></details>
+    <details><summary>How do I restore Pro on a new iPhone?</summary><div><p>Sign in with the same Apple Account, open Settings in SpoolFit and tap Restore Purchases.</p></div></details>
+  </div>
+</section>
+
+<section id="support" class="band">
+  <div class="wrap">
+    <h2>Support</h2>
+    <div class="support-card">
+      <div>
+        <h3>Write to the developer</h3>
+        <p>Questions, a wrong number, a bug or a feature you need on the job: <a class="mail" href="mailto:support@zmeo.games?subject=SpoolFit%20Support">support@zmeo.games</a></p>
+        <p class="muted">Say which iPhone and which screen, and a screenshot helps. Your address is used only to answer you.</p>
+      </div>
+      <div>
+        <h3>Purchases</h3>
+        <ul>
+          <li>Restore Pro: Settings › Restore Purchases.</li>
+          <li>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px"><strong>Field reference.</strong> SpoolFit's dimensions follow ASME B36.10M, B36.19M, B16.5 and B16.9 values and the Hazen-Williams formula. It is a field convenience, not a design tool: check critical pressure, structural and torque requirements against stamped drawings and the governing code.</p>
+  </div>
+</section>
 </main>
-<footer>© 2026 Bogdan Velesca · Independent iOS Developer · <a href="mailto:support@zmeo.games">support@zmeo.games</a></footer>
-</body></html>
+
+<footer class="wrap foot">
+  <nav aria-label="Legal">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="../">All apps</a>
+  </nav>
+  <p>© 2026 Bogdan Velesca, independent iOS developer. SpoolFit is not affiliated with ASME.</p>
+</footer>
+</body>
+</html>
