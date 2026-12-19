@@ -5,14 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrueSpread: Measure Shot Groups in MOA &amp; MRAD on iPhone</title>
 <meta name="description" content="Measure your shot groups from a target photo: extreme spread, mean radius and CEP in MOA, IPHY or MRAD, plus the turret clicks to dial. Offline iPhone app with a load logbook.">
-<!-- AT LAUNCH (TrueSpread, App Store id 6847344680), switch on three things:
-  1. In <head>, add:  <meta name="apple-itunes-app" content="app-id=6847344680">
-  2. Replace the <span class="soon">…</span> in the hero with:
-     <a class="store" href="https://apps.apple.com/app/id6847344680"><img src="../assets/app-store-badge.svg" alt="Download TrueSpread on the App Store" width="162" height="54"></a>
-  3. In the MobileApplication JSON-LD, add:
-     "installUrl": "https://apps.apple.com/app/id6847344680",
-     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download. TrueSpread Pro is an optional annual subscription or one-time lifetime in-app purchase." },
--->
+<meta name="apple-itunes-app" content="app-id=6847344680">
 <link rel="canonical" href="https://bogdanvelesca.github.io/app-legal/truespread/">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -60,8 +53,6 @@ h1, h2 { font-weight: 800; letter-spacing: -.025em; }
 @media (min-width: 900px) { .hero-art { flex-wrap: nowrap; align-items: center; } }
 .features li { border-left: 3px solid var(--accent); border-radius: 4px var(--radius) var(--radius) 4px; }
 .features h3 { font-family: var(--mono); font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; }
-.phone.bare { padding: 0; background: #0d1117; border-radius: 28px; overflow: hidden; }
-.phone.bare img, .shots .phone.bare img { border-radius: 0; }
 .formula { font-family: var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 1em; overflow-x: auto; color: var(--ink); }
 </style>
 <script type="application/ld+json">
@@ -73,8 +64,15 @@ h1, h2 { font-weight: 800; letter-spacing: -.025em; }
   "operatingSystem": "iOS 26.0 or later",
   "applicationCategory": "SportsApplication",
   "url": "https://bogdanvelesca.github.io/app-legal/truespread/",
+  "installUrl": "https://apps.apple.com/app/id6847344680",
   "image": "https://bogdanvelesca.github.io/app-legal/truespread/icon.png",
   "screenshot": "https://bogdanvelesca.github.io/app-legal/truespread/shots/01.webp",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free download. TrueSpread Pro is an optional annual subscription or one-time lifetime in-app purchase."
+  },
   "author": { "@type": "Person", "name": "Bogdan Velesca" }
 }
 </script>
@@ -120,7 +118,7 @@ h1, h2 { font-weight: 800; letter-spacing: -.025em; }
     <h1>Know your real group size.</h1>
     <p class="lede">Take a photo of your target, calibrate it, and tap each hole. TrueSpread gives you extreme spread, mean radius and CEP in MOA, IPHY or MRAD, and the clicks to dial your point of impact onto your point of aim. Offline, at the bench.</p>
     <div class="cta">
-      <span class="soon">Coming to the App Store</span>
+      <a class="store" href="https://apps.apple.com/app/id6847344680"><img src="../assets/app-store-badge.svg" alt="Download TrueSpread on the App Store" width="162" height="54"></a>
       <span class="muted">Free download, with an optional Pro.</span>
     </div>
     <ul class="facts">
@@ -152,7 +150,7 @@ h1, h2 { font-weight: 800; letter-spacing: -.025em; }
       </dl>
       <div class="dial">DIAL: DOWN 1 · LEFT 1 click</div>
     </div>
-    <figure class="phone bare"><img src="shots/01.webp" width="600" height="1304" alt="TrueSpread Analyzer: a 5-shot group on a grid, extreme spread 0.45 MOA, 0.467 inches center to center, with turret dial down 1 click and left 1 click." fetchpriority="high"></figure>
+    <figure class="phone"><img src="shots/01.webp" width="600" height="1304" alt="TrueSpread Analyzer in dark mode: magnifying loupe marking shot 3 of a 5-shot group, extreme spread 0.85 MOA, 0.89 inches center to center, dial down 2 clicks and left 1 click." fetchpriority="high"></figure>
   </div>
 </div>
 
@@ -177,14 +175,12 @@ h1, h2 { font-weight: 800; letter-spacing: -.025em; }
   <div class="wrap">
     <div class="section-head"><h2 id="screens-h">Screens</h2></div>
     <!-- Screenshots: replace a picture by writing a new capture over the same file name with
-         python3 tools/shot.py <capture.png> truespread/shots/NN.webp  (600 x 1304), then check its caption.
-         The current 1.0 pictures were cut from the framed store images with --crop 144,625,1177,2867, so they
-         carry their own phone frame (class "phone bare"). With plain app captures, drop "bare". -->
+         python3 tools/shot.py <capture.png> truespread/shots/NN.webp  (600 x 1304), then check its caption. -->
     <ul class="shots">
-      <li><figure><div class="phone bare"><img src="shots/01.webp" width="600" height="1304" loading="lazy" alt="Analyzer in dark mode: a 5-shot group with extreme spread 0.45 MOA and the turret dial correction."></div><figcaption><b>Analyzer</b>Tap the holes, read the group.</figcaption></figure></li>
-      <li><figure><div class="phone bare"><img src="shots/02.webp" width="600" height="1304" loading="lazy" alt="Composite: five targets overlaid into a 25-shot group of 0.50 MOA, with a bar chart of each string."></div><figcaption><b>5x5 composite <span class="tag">Pro</span></b>Five groups, one 25-shot picture.</figcaption></figure></li>
-      <li><figure><div class="phone bare"><img src="shots/03.webp" width="600" height="1304" loading="lazy" alt="Analyzer in light mode, for bright range daylight."></div><figcaption><b>Light mode</b>Readable in daylight at the bench.</figcaption></figure></li>
-      <li><figure><div class="phone bare"><img src="shots/04.webp" width="600" height="1304" loading="lazy" alt="Logbook: extreme spread and mean radius across six groups, with setups, optics and loads."></div><figcaption><b>Logbook <span class="tag">Pro</span></b>Groups by rifle, optic and load.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/01.webp" width="600" height="1304" loading="lazy" alt="Analyzer in dark mode: magnifying loupe marking shot 3 of a 5-shot group, extreme spread 0.85 MOA and turret dial down 2, left 1."></div><figcaption><b>Analyzer</b>Mark holes with the loupe, read the group.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/02.webp" width="600" height="1304" loading="lazy" alt="Composite: five targets overlaid into a 25-shot group of 1.22 MOA, mean radius 0.47 MOA and 50 percent circle 0.41 MOA."></div><figcaption><b>5x5 composite <span class="tag">Pro</span></b>Five groups, one 25-shot picture.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/03.webp" width="600" height="1304" loading="lazy" alt="Analyzer in light mode showing a 5-shot group on a grid, 0.85 MOA extreme spread and dial down 2, left 1."></div><figcaption><b>Light mode</b>Readable in daylight at the bench.</figcaption></figure></li>
+      <li><figure><div class="phone"><img src="shots/04.webp" width="600" height="1304" loading="lazy" alt="Logbook: group size over time across six groups with best 0.85 MOA, extreme spread and mean radius chart, and saved group list."></div><figcaption><b>Logbook <span class="tag">Pro</span></b>Track group size across loads and sessions.</figcaption></figure></li>
     </ul>
   </div>
 </section>
